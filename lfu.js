@@ -115,4 +115,3 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.LFU = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
-

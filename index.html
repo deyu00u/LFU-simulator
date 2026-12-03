@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <meta name="description" content="An interactive Least Frequently Used page replacement simulator for CSP108 Group 7.">
-  <title>LFU Visualizer � CSP108 Group 7</title>
+  <title>LFU Visualizer · CSP108 Group 7</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 </head>
 <body>
   <header class="topbar shell">
-    <a class="brand" href="#overview" aria-label="LFU Visualizer overview"><strong><span>LFU</span> Visualizer</strong><small>/ CSP108 � GROUP 7</small></a>
+    <a class="brand" href="#overview" aria-label="LFU Visualizer overview"><strong><span>LFU</span> Visualizer</strong><small>/ CSP108 · GROUP 7</small></a>
     <nav aria-label="Main navigation">
       <a href="#overview" data-nav="overview">Overview</a>
       <a href="#simulator" data-nav="simulator">Simulator</a>
@@ -56,7 +56,7 @@
           <article class="panel how-card"><b class="amber">03 / Replace</b><p>If full, evict the least used page.</p><small>Equal frequencies use FIFO.</small></article>
         </div>
       </div>
-      <footer class="page-footer">CSP108 � Operating System � Group 7</footer>
+      <footer class="page-footer">CSP108 · Operating System · Group 7</footer>
     </section>
 
     <section class="simulator-section" id="simulator" aria-labelledby="sim-title">
@@ -72,7 +72,7 @@
           </label>
           <button class="button primary apply-button" type="submit">Apply &amp; reset</button>
         </div>
-        <p class="setup-help" id="setup-help">Tie-breaking rule: FIFO � Frequency resets to 1 when a page is loaded.</p>
+        <p class="setup-help" id="setup-help">Tie-breaking rule: FIFO · Frequency resets to 1 when a page is loaded.</p>
         <p class="form-error" id="setup-error" role="alert" aria-live="polite"></p>
       </form>
 
@@ -97,7 +97,7 @@
             <button class="button primary control-button" id="next-button" type="button">Next step</button>
             <label class="speed-control">Speed:
               <select id="speed-select" aria-label="Animation speed">
-                <option value="1200">0.5x</option><option value="750" selected>1x</option><option value="350">2x</option>
+                <option value="1200">0.5×</option><option value="750" selected>1×</option><option value="350">2×</option>
               </select>
             </label>
           </div>
@@ -110,11 +110,11 @@
           <a class="button secondary history-link" href="#results">View full history</a>
         </aside>
       </div>
-      <footer class="page-footer">Educational simulation � LFU with FIFO tie-breaker � No real memory is modified.</footer>
+      <footer class="page-footer">Educational simulation · LFU with FIFO tie-breaker · No real memory is modified.</footer>
     </section>
 
     <section class="results-section" id="results" aria-labelledby="results-heading">
-      <div class="section-heading"><h1 id="results-heading">Simulation results</h1><p id="results-subtitle">10 page references � 3 memory frames � LFU + FIFO tie-breaker</p></div>
+      <div class="section-heading"><h1 id="results-heading">Simulation results</h1><p id="results-subtitle">10 page references · 3 memory frames · LFU + FIFO tie-breaker</p></div>
       <div class="results-stats stats-grid">
         <article class="panel stat-card"><span>TOTAL HITS</span><strong id="result-hits">0</strong><small id="result-hit-ratio">0% hit ratio</small></article>
         <article class="panel stat-card"><span>TOTAL FAULTS</span><strong id="result-faults">0</strong><small id="result-fault-ratio">0% fault ratio</small></article>
@@ -133,4 +133,3 @@
   </main>
 </body>
 </html>
-

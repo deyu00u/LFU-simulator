@@ -5,7 +5,7 @@ const { parseReferenceSequence, validateFrameCount, simulateLFU } = require("./l
 
 function run(name, test) {
   test();
-  console.log(`� ${name}`);
+  console.log(`✓ ${name}`);
 }
 
 run("default sequence: requested totals, memory, and frequencies", () => {
@@ -69,4 +69,3 @@ run("invalid sequences and frame counts are rejected", () => {
 });
 
 console.log("All LFU algorithm checks passed.");
-

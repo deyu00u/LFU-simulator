@@ -1,4 +1,4 @@
-# LFU Visualizer � CSP108 Group 7
+# LFU Visualizer · CSP108 Group 7
 
 A browser-only Least Frequently Used (LFU) page replacement simulator. The interface follows the supplied Figma overview, simulator, and results screens. It uses vanilla HTML, CSS, and JavaScript, with no backend or runtime dependencies.
 
@@ -14,9 +14,9 @@ node test.js
 
 ## Use the simulator
 
-1. Enter positive page numbers separated by commas or spaces, then choose 1-10 frames.
+1. Enter positive page numbers separated by commas or spaces, then choose 1–10 frames.
 2. Select **Apply & reset** to validate the inputs and prepare a fresh run.
-3. Use **Next step**, **Previous**, **Play/Pause**, or **Reset**. Choose 0.5x, 1x, or 2x playback speed.
+3. Use **Next step**, **Previous**, **Play/Pause**, or **Reset**. Choose 0.5×, 1×, or 2× playback speed.
 4. Open **Results** to review the complete step history and final totals. **Run again** returns to step zero.
 
 ## Algorithm rules
@@ -31,9 +31,8 @@ The simulator precomputes each step and displays snapshots, making backward navi
 
 ## Files
 
-- `index.html` - page structure and interface
-- `style.css` - responsive dark theme and state animations
-- `script.js` - input handling, controls, rendering, history, and results
-- `lfu.js` - standalone validation and LFU algorithm module
-- `test.js` - Node.js assertion checks for the core algorithm
-
+- `index.html` — page structure and interface
+- `style.css` — responsive dark theme and state animations
+- `script.js` — input handling, controls, rendering, history, and results
+- `lfu.js` — standalone validation and LFU algorithm module
+- `test.js` — Node.js assertion checks for the core algorithm
