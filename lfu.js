@@ -6,15 +6,12 @@
       throw new Error("Enter a page reference sequence.");
     }
     const input = value.trim();
-    if (!/^\d+(?:\s*,\s*\d+|\s+\d+)*$/.test(input)) {
-      throw new Error("Use positive whole page numbers separated by commas or spaces.");
+    if (!/^[A-Za-z]+(?:\s*,\s*[A-Za-z]+|\s+[A-Za-z]+)*$/.test(input)) {
+      throw new Error("Use letters A–Z only, together or separated by commas or spaces. Numbers, special characters, and empty comma entries are not allowed.");
     }
-    const sequence = input.split(/[\s,]+/).map(Number);
+    const sequence = input.replace(/[\s,]+/g, "").toUpperCase().split("");
     if (sequence.length > maxLength) {
       throw new Error(`Use no more than ${maxLength} page references.`);
-    }
-    if (sequence.some((page) => !Number.isSafeInteger(page) || page < 1 || page > 99999)) {
-      throw new Error("Page numbers must be whole numbers from 1 to 99,999.");
     }
     return sequence;
   }
@@ -32,10 +29,11 @@
   }
 
   function simulateLFU(sequence, frameCount) {
-    const pages = Array.isArray(sequence) ? sequence.slice() : parseReferenceSequence(sequence);
-    if (!pages.length || pages.some((page) => !Number.isSafeInteger(page) || page < 1 || page > 99999)) {
-      throw new Error("The sequence must contain positive whole page numbers.");
+    const references = Array.isArray(sequence) ? Array.from(sequence) : parseReferenceSequence(sequence);
+    if (!references.length || references.some((page) => typeof page !== "string" || page.length !== 1 || !/^[A-Za-z]$/.test(page))) {
+      throw new Error("Each page reference must be a single letter A–Z. Numbers and special characters are not allowed.");
     }
+    const pages = references.map((page) => page.toUpperCase());
     if (pages.length > 100) throw new Error("Use no more than 100 page references.");
 
     const capacity = validateFrameCount(frameCount);

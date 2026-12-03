@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const DEFAULT_SEQUENCE = "1, 2, 3, 1, 1, 2, 4, 2, 5, 1";
+  const DEFAULT_SEQUENCE = "B, E, A, R, B, A, R, E, B, E, A, R, S";
   const $ = (selector) => document.querySelector(selector);
   const elements = {
     form: $("#setup-form"), sequence: $("#sequence-input"), frameCount: $("#frames-input"), error: $("#setup-error"),
@@ -171,6 +171,7 @@
       const sequence = LFU.parseReferenceSequence(elements.sequence.value);
       const frameCount = LFU.validateFrameCount(elements.frameCount.value);
       simulation = LFU.simulateLFU(sequence, frameCount);
+      elements.sequence.value = sequence.join(", ");
       elements.error.textContent = "";
       elements.sequence.removeAttribute("aria-invalid");
       elements.frameCount.removeAttribute("aria-invalid");
