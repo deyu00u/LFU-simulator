@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="An interactive Least Frequently Used page replacement simulator for CSP108 Group 7.">
+  <title>LFU Visualizer � CSP108 Group 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="lfu.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="#overview" aria-label="LFU Visualizer overview"><strong><span>LFU</span> Visualizer</strong><small>/ CSP108 � GROUP 7</small></a>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-nav="overview">Overview</a>
+      <a href="#simulator" data-nav="simulator">Simulator</a>
+      <a href="#results" data-nav="results">Results</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="overview" id="overview" aria-labelledby="hero-title">
+      <div class="eyebrow">OPERATING SYSTEMS <span>/</span> INTERACTIVE LEARNING</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Understand memory<br>one page at a time.</h1>
+          <p>Least Frequently Used (LFU) page replacement,<br class="desktop-break"> explained through an interactive visual simulation.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#simulator">Start simulation</a>
+            <a class="button secondary" href="#how-it-works">How LFU works</a>
+          </div>
+        </div>
+        <div class="panel example-panel">
+          <div class="eyebrow blue">LIVE MEMORY EXAMPLE</div>
+          <h2>Incoming page: 4</h2>
+          <div class="example-layout">
+            <div class="mini-frames">
+              <article class="memory-card"><span>FRAME 01</span><strong>1</strong><b>Frequency: 3</b><small>Retained</small></article>
+              <article class="memory-card"><span>FRAME 02</span><strong>2</strong><b>Frequency: 2</b><small>Retained</small></article>
+              <article class="memory-card replace"><span>FRAME 03</span><strong>4</strong><b>Frequency: 1</b><small>Replaced page 3</small></article>
+            </div>
+            <div class="example-note"><b>Lowest frequency</b><p>Page 3 is evicted.</p><p>Page 4 enters memory.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="how-panel" id="how-it-works">
+        <h2>How LFU works</h2>
+        <div class="how-grid">
+          <article class="panel how-card"><b class="blue">01 / Request</b><p>Read the next page.</p><small>Check whether it is in memory.</small></article>
+          <article class="panel how-card"><b class="green">02 / Count</b><p>If found, record a page hit.</p><small>Increase its access frequency.</small></article>
+          <article class="panel how-card"><b class="amber">03 / Replace</b><p>If full, evict the least used page.</p><small>Equal frequencies use FIFO.</small></article>
+        </div>
+      </div>
+      <footer class="page-footer">CSP108 � Operating System � Group 7</footer>
+    </section>
+
+    <section class="simulator-section" id="simulator" aria-labelledby="sim-title">
+      <div class="section-heading"><h1 id="sim-title">LFU Simulator</h1><p>Explore how memory pages are loaded, counted and replaced.</p></div>
+      <form id="setup-form" class="panel setup-panel" novalidate>
+        <h2>Simulation setup</h2>
+        <div class="setup-fields">
+          <label class="sequence-field">PAGE REFERENCE SEQUENCE
+            <input id="sequence-input" name="sequence" type="text" value="1, 2, 3, 1, 1, 2, 4, 2, 5, 1" autocomplete="off" spellcheck="false" aria-describedby="setup-help setup-error">
+          </label>
+          <label class="frames-field">MEMORY FRAMES
+            <input id="frames-input" name="frames" type="number" min="1" max="10" step="1" value="3">
+          </label>
+          <button class="button primary apply-button" type="submit">Apply &amp; reset</button>
+        </div>
+        <p class="setup-help" id="setup-help">Tie-breaking rule: FIFO � Frequency resets to 1 when a page is loaded.</p>
+        <p class="form-error" id="setup-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <div class="stats-grid" aria-label="Live simulation statistics">
+        <article class="panel stat-card"><span>PAGE HITS</span><strong id="stat-hits">0</strong><small id="stat-hit-detail">0% of processed pages</small></article>
+        <article class="panel stat-card"><span>PAGE FAULTS</span><strong id="stat-faults">0</strong><small>Includes initial loads</small></article>
+        <article class="panel stat-card"><span>REPLACEMENTS</span><strong id="stat-replacements">0</strong><small>Memory was full</small></article>
+        <article class="panel stat-card"><span>PROGRESS</span><strong id="stat-progress">0 / 10</strong><small id="stat-current">Ready to start</small></article>
+      </div>
+
+      <div class="sim-grid">
+        <section class="panel memory-panel" aria-labelledby="memory-heading">
+          <div class="panel-heading"><h2 id="memory-heading">Memory visualization</h2><span id="step-label" class="eyebrow blue">READY</span></div>
+          <div class="sub-label">PAGE REFERENCE SEQUENCE</div>
+          <div id="sequence-strip" class="sequence-strip" aria-label="Page reference sequence"></div>
+          <p id="current-request" class="current-request" aria-live="polite">NEXT REQUEST: PAGE 1</p>
+          <div id="memory-grid" class="memory-grid" aria-label="Memory frames"></div>
+          <div class="controls" aria-label="Simulation controls">
+            <button class="button control-button" id="reset-button" type="button">Reset</button>
+            <button class="button control-button" id="previous-button" type="button" aria-label="Previous step">Previous</button>
+            <button class="button control-button" id="play-button" type="button">Play</button>
+            <button class="button primary control-button" id="next-button" type="button">Next step</button>
+            <label class="speed-control">Speed:
+              <select id="speed-select" aria-label="Animation speed">
+                <option value="1200">0.5x</option><option value="750" selected>1x</option><option value="350">2x</option>
+              </select>
+            </label>
+          </div>
+          <div class="legend"><span><i class="dot green-dot"></i> Green: hit</span><span><i class="dot red-dot"></i> Red: fault</span><span><i class="dot amber-dot"></i> Amber: replacement</span><span><i class="dot blue-dot"></i> Blue: active page</span></div>
+        </section>
+
+        <aside class="panel event-panel" aria-labelledby="event-heading">
+          <h2 id="event-heading">Current event</h2>
+          <div id="event-content" aria-live="polite"></div>
+          <a class="button secondary history-link" href="#results">View full history</a>
+        </aside>
+      </div>
+      <footer class="page-footer">Educational simulation � LFU with FIFO tie-breaker � No real memory is modified.</footer>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-heading">
+      <div class="section-heading"><h1 id="results-heading">Simulation results</h1><p id="results-subtitle">10 page references � 3 memory frames � LFU + FIFO tie-breaker</p></div>
+      <div class="results-stats stats-grid">
+        <article class="panel stat-card"><span>TOTAL HITS</span><strong id="result-hits">0</strong><small id="result-hit-ratio">0% hit ratio</small></article>
+        <article class="panel stat-card"><span>TOTAL FAULTS</span><strong id="result-faults">0</strong><small id="result-fault-ratio">0% fault ratio</small></article>
+        <article class="panel stat-card"><span>REPLACEMENTS</span><strong id="result-replacements">0</strong><small id="result-evicted">No pages evicted</small></article>
+        <article class="panel stat-card"><span>REFERENCES</span><strong id="result-references">0 / 10</strong><small id="result-complete">Simulation in progress</small></article>
+      </div>
+      <section class="panel history-panel" aria-labelledby="history-heading">
+        <div class="panel-heading"><h2 id="history-heading">Step-by-step history</h2><button class="button primary" id="run-again-button" type="button">Run again</button></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>STEP</th><th>REQUEST</th><th>MEMORY FRAMES</th><th>FREQUENCIES</th><th>EVENT</th><th>EVICTED</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table></div>
+      </section>
+      <footer class="page-footer">A page fault is counted whenever a requested page is not already in memory.</footer>
+    </section>
+  </main>
+</body>
+</html>
+
