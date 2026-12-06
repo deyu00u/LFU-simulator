@@ -1,4 +1,4 @@
-# LFU Visualizer � CSP108 Group 7
+# LFU Visualizer - CSP108 Group 7
 
 A browser-only Least Frequently Used (LFU) page replacement simulator. The interface follows the supplied Figma overview, simulator, and results screens. It uses vanilla HTML, CSS, and JavaScript, with no backend or runtime dependencies.
 
