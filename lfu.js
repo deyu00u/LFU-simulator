@@ -6,10 +6,26 @@
       throw new Error("Enter a page reference sequence.");
     }
     const input = value.trim();
-    if (!/^[A-Za-z]+(?:\s*,\s*[A-Za-z]+|\s+[A-Za-z]+)*$/.test(input)) {
-      throw new Error("Use letters A–Z only, together or separated by commas or spaces. Numbers, special characters, and empty comma entries are not allowed.");
+    if (!/^[A-Za-z0-9,\s]+$/.test(input)) {
+      throw new Error("Use letters A-Z or whole numbers separated by commas or spaces. Special characters are not allowed.");
     }
-    const sequence = input.replace(/[\s,]+/g, "").toUpperCase().split("");
+    const commaGroups = input.split(",");
+    if (commaGroups.some((group) => !group.trim())) {
+      throw new Error("Remove empty entries between commas and enter a page reference in each slot.");
+    }
+    const sequence = [];
+    for (const group of commaGroups) {
+      const tokens = group.trim().split(/\s+/);
+      for (const token of tokens) {
+        if (/^[A-Za-z]+$/.test(token)) {
+          sequence.push(...token.toUpperCase().split(""));
+        } else if (/^\d+$/.test(token)) {
+          sequence.push(token);
+        } else {
+          throw new Error("Each page reference must be a letter A-Z or a whole number such as 10 or 25.");
+        }
+      }
+    }
     if (sequence.length > maxLength) {
       throw new Error(`Use no more than ${maxLength} page references.`);
     }
@@ -30,10 +46,14 @@
 
   function simulateLFU(sequence, frameCount) {
     const references = Array.isArray(sequence) ? Array.from(sequence) : parseReferenceSequence(sequence);
-    if (!references.length || references.some((page) => typeof page !== "string" || page.length !== 1 || !/^[A-Za-z]$/.test(page))) {
-      throw new Error("Each page reference must be a single letter A–Z. Numbers and special characters are not allowed.");
+    const validPage = (page) => {
+      if (typeof page === "number") return Number.isSafeInteger(page) && page >= 0;
+      return typeof page === "string" && /^(?:[A-Za-z]|\d+)$/.test(page);
+    };
+    if (!references.length || references.some((page) => !validPage(page))) {
+      throw new Error("Each page reference must be a letter A-Z or a whole number such as 10 or 25.");
     }
-    const pages = references.map((page) => page.toUpperCase());
+    const pages = references.map((page) => String(page).toUpperCase());
     if (pages.length > 100) throw new Error("Use no more than 100 page references.");
 
     const capacity = validateFrameCount(frameCount);
@@ -113,3 +133,4 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.LFU = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
+
