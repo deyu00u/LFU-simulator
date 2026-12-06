@@ -65,7 +65,7 @@
       return `<span class="sequence-cell ${state}${outcome}" aria-label="${label}" title="${label}">${page}</span>`;
     }).join("");
     if (cursor === 0) elements.request.textContent = `NEXT REQUEST: PAGE ${simulation.sequence[0]}`;
-    else if (cursor < simulation.sequence.length) elements.request.textContent = `CURRENT REQUEST: PAGE ${simulation.sequence[cursor - 1]}    STEP ${String(cursor).padStart(2, "0")}`;
+    else if (cursor < simulation.sequence.length) elements.request.textContent = `CURRENT REQUEST: PAGE ${simulation.sequence[cursor - 1]}  -  STEP ${String(cursor).padStart(2, "0")}`;
     else elements.request.textContent = "SIMULATION COMPLETE";
     elements.stepLabel.textContent = cursor === 0 ? "READY" : `STEP ${String(cursor).padStart(2, "0")} / ${simulation.sequence.length}`;
   }
@@ -78,7 +78,7 @@
       if (selected && event.outcome === "hit") classes.push("is-hit");
       if (selected && event.outcome === "fault") classes.push("is-fault", "is-entering");
       if (selected && event.outcome === "replacement") classes.push("is-replacement", "is-entering");
-      const state = !frame ? "Empty" : !selected ? "Retained" : event.outcome === "hit" ? "Hit � frequency +1" : event.outcome === "replacement" ? `Loaded � replaced ${event.evicted}` : "Loaded into empty frame";
+      const state = !frame ? "Empty" : !selected ? "Retained" : event.outcome === "hit" ? "Hit - frequency +1" : event.outcome === "replacement" ? `Loaded - replaced ${event.evicted}` : "Loaded into empty frame";
       const evictedAttr = selected && event.outcome === "replacement" ? ` data-evicted="${event.evicted}"` : "";
       return `<article class="${classes.join(" ")}"${evictedAttr} aria-label="Frame ${index + 1}${frame ? `, page ${frame.page}, frequency ${frame.frequency}` : ", empty"}">
         <span class="frame-name">FRAME ${String(index + 1).padStart(2, "0")}</span>
@@ -114,7 +114,7 @@
     const title = event.outcome === "hit" ? "PAGE HIT" : event.outcome === "replacement" ? "PAGE FAULT + REPLACEMENT" : "PAGE FAULT";
     const candidates = event.priorFrames.filter(Boolean).map((frame) => {
       const isVictim = event.evicted === frame.page;
-      return `<div class="${isVictim ? "victim" : ""}">Page ${frame.page}  �  frequency ${frame.frequency}${isVictim ? "   lowest" : ""}</div>`;
+      return `<div class="${isVictim ? "victim" : ""}">Page ${frame.page}  -  frequency ${frame.frequency}${isVictim ? "  (lowest frequency)" : ""}</div>`;
     }).join("");
     elements.event.innerHTML = `<div class="event-type ${event.outcome}">${title}</div>
       <p class="event-strong">${event.outcome === "hit" ? `Page ${event.request} is already in memory.` : `Page ${event.request} is not in memory.`}</p>
@@ -130,7 +130,7 @@
     const evicted = simulation.history.filter((item) => item.evicted !== null).map((item) => item.evicted);
     const hitPercent = (totals.hitRatio * 100).toFixed(0);
     const faultPercent = (totals.faultRatio * 100).toFixed(0);
-    $("#results-subtitle").textContent = `${simulation.sequence.length} page references � ${simulation.frameCount} memory ${simulation.frameCount === 1 ? "frame" : "frames"} � LFU + FIFO tie-breaker`;
+    $("#results-subtitle").textContent = `${simulation.sequence.length} page references - ${simulation.frameCount} memory ${simulation.frameCount === 1 ? "frame" : "frames"} - LFU + FIFO tie-breaker`;
     $("#result-hits").textContent = totals.hits;
     $("#result-hit-ratio").textContent = `${hitPercent}% hit ratio`;
     $("#result-faults").textContent = totals.faults;
@@ -142,7 +142,7 @@
     elements.history.innerHTML = simulation.history.map((item, index) => {
       const frames = formatPageList(item.frames.map((frame) => frame ? frame.page : null));
       const frequencies = formatPageList(item.frames.map((frame) => frame ? frame.frequency : null));
-      const outcome = item.outcome === "replacement" ? "Fault � replace" : item.outcome === "fault" ? "Fault" : "Hit";
+      const outcome = item.outcome === "replacement" ? "Fault - replace" : item.outcome === "fault" ? "Fault" : "Hit";
       const eventClass = item.outcome === "hit" ? "event-hit" : item.outcome === "replacement" ? "event-replacement" : "event-fault";
       return `<tr class="${index + 1 === cursor ? "current-row" : ""}"><td>${String(item.step).padStart(2, "0")}</td><td>${item.request}</td><td>${frames}</td><td>${frequencies}</td><td class="${eventClass}">${outcome}</td><td>${item.evicted === null ? "-" : item.evicted}</td></tr>`;
     }).join("");
