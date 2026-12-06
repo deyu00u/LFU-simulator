@@ -5,7 +5,7 @@ const { parseReferenceSequence, validateFrameCount, simulateLFU } = require("./l
 
 function run(name, test) {
   test();
-  console.log(`� ${name}`);
+  console.log(`- ${name}`);
 }
 
 run("default mixed sequence produces the expected totals and memory", () => {
@@ -73,7 +73,7 @@ run("empty comma entries and malformed references are rejected", () => {
   for (const sequence of [",", "A,,B", "A, ,B", ",A", "A,", "A  B,,10"]) {
     assert.throws(() => parseReferenceSequence(sequence), /empty entries/i);
   }
-  for (const sequence of ["A-1", "A1B", "10.5", "#", "A_B", "�", "10/2"]) {
+  for (const sequence of ["A-1", "A1B", "10.5", "#", "A_B", "\u00e9", "10/2"]) {
     assert.throws(() => parseReferenceSequence(sequence), /special characters|whole number/i);
     assert.throws(() => simulateLFU(sequence, 3), /special characters|whole number/i);
   }
@@ -81,7 +81,7 @@ run("empty comma entries and malformed references are rejected", () => {
 
 run("array page IDs are letters or whole numbers", () => {
   assert.deepEqual(simulateLFU(["a", 10, "B"], 2).sequence, ["A", "10", "B"]);
-  for (const sequence of [[], [-1], [1.5], ["A", 2.5], ["10.5"], ["AB"], ["A B"], [""], ["?"], ["�"]]) {
+  for (const sequence of [[], [-1], [1.5], ["A", 2.5], ["10.5"], ["AB"], ["A B"], [""], ["?"], ["\u00e9"]]) {
     assert.throws(() => simulateLFU(sequence, 3), /letter A-Z or a whole number/i);
   }
 });
